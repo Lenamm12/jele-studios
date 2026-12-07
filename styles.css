@@ -505,12 +505,54 @@ footer {
   font-size: 13px;
   color: var(--muted);
   text-align: center;
-  height: 40px;
+  min-height: 48px;
+  flex-shrink: 0;
+  padding: 8px 24px;
   border-top: #222 2px solid;
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 24px;
   align-items: center;
 }
+
+.footer-copyright {
+  justify-self: start;
+}
+
+.footer-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.footer-heart {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  fill: var(--accent);
+}
+
+footer .footer-links {
+  justify-self: end;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.icon-credits {
+  margin-top: 24px;
+}
+
+.icon-credits h2 {
+  font-size: 24px;
+}
+
+.icon-credits a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .row {
   display: flex;
   gap: 12px;
@@ -743,6 +785,7 @@ form {
   border-radius: 10px;
   padding: 20px;
   max-width: 900px;
+  min-width: 250px;
 }
 
 .socials img{

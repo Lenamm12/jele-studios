@@ -52,7 +52,7 @@
     document.querySelectorAll("[data-i18n-html]").forEach((element) => {
       element.innerHTML = translate(element.dataset.i18nHtml);
     });
-    for (const attribute of ["placeholder", "alt", "aria-label"]) {
+    for (const attribute of ["placeholder", "alt", "aria-label", "content"]) {
       document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
         element.setAttribute(
           attribute,
