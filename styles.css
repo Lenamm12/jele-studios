@@ -6,7 +6,7 @@
   --radius: 14px;
   --maxw: 1100px;
   --red: #e08686;
-  --yellow: #e9e974;
+  --yellow: #ebeb83;
   --green: #8cd48c;
   --black: #222;
 }
@@ -94,6 +94,15 @@ h2 {
   margin: 0;
 }
 
+.headline{
+  font-size: 100px;
+}
+
+.subheadline{
+  font-size: 30px;
+  text-align: center;
+}
+
 p.lead {
   margin: 6px 0 0;
   color: var(--muted);
@@ -121,6 +130,7 @@ main {
   margin-inline: 10%;
   scroll-snap-type: none;
   padding-bottom: 30px;
+  overflow-wrap: anywhere;
 }
 
 #main > h1 {
@@ -132,16 +142,83 @@ main {
   padding-top: 20px;
 }
 
-.blog-post-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  max-width: 900px;
+.blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  grid-template-areas: "posts index";
+  align-items: start;
+  gap: 24px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 20px 0 40px;
 }
 
+.blog-sidebar {
+  grid-area: index;
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+  max-height: calc(100dvh - 128px);
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.blog-sidebar h2 {
+  margin-bottom: 16px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.blog-index {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.blog-index li + li {
+  margin-top: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  padding-top: 8px;
+}
+
+.blog-index a {
+  display: block;
+  padding: 8px 0;
+  color: var(--black);
+  font-size: 18px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.blog-index a:hover,
+.blog-index a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
+.blog-index a:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.blog-post-list {
+  grid-area: posts;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0;
+  padding: 0;
+}
+
 .blog-post {
+  scroll-margin-top: 16px;
   background: var(--card);
   border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: var(--radius);
@@ -208,6 +285,21 @@ main {
   text-align: center;
 }
 
+@media screen and (max-width: 900px) {
+  .blog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "index"
+      "posts";
+  }
+
+  .blog-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
 .section {
   height: inherit;
   display: flex;
@@ -244,6 +336,8 @@ main {
   width: 50%;
   position: relative;
   overflow: hidden;
+  filter: drop-shadow(2px 4px 1px black);
+  margin: 5px;
 }
 
 .js-card-reveal .section[id] .card {
@@ -371,6 +465,42 @@ main {
   text-decoration: none;
 }
 
+.actions :is(.liveLink, .details),
+body.project-page :is(.button, .resourceLink) {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.actions :is(.liveLink, .details):focus,
+body.project-page :is(.button, .resourceLink):focus {
+  transform: scale(1.025);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.actions :is(.liveLink, .details):focus-visible,
+body.project-page :is(.button, .resourceLink):focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .actions :is(.liveLink, .details):hover,
+  body.project-page :is(.button, .resourceLink):hover {
+    transform: scale(1.025);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+nav a[aria-current],
+footer a[aria-current],
+.logo-name a[aria-current] h1 {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
 footer {
   font-size: 13px;
   color: var(--muted);
@@ -474,6 +604,45 @@ header * {
   text-decoration: none;
 }
 
+nav .languageButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  width: auto;
+  min-width: 80px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 2px solid var(--black);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--black);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+nav .languageButton svg {
+  display: block;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+nav .languageButton svg * {
+  display: revert;
+}
+
+nav .languageButton:hover {
+  background: var(--yellow);
+}
+
+nav .languageButton:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 4px;
+}
+
 .section#spiele {
   background-color: var(--green);
 }
@@ -487,12 +656,21 @@ header * {
 .statusbanner {
   position: absolute;
   rotate: 40deg;
-  background-color: grey;
+  background-color: var(--yellow);
   padding: 5px 50px;
-  color: white;
+  color: var(--black);
   right: -35px;
-  width: 165px;
+  width: 180px;
   text-align: center;
+  font-weight: 500;
+}
+
+#spiele .statusbanner{
+  background-color: var(--green);
+}
+
+#apps .statusbanner{
+  background-color: var(--red);
 }
 
 .profile-pic {
@@ -500,6 +678,7 @@ header * {
   width: 100%;
   max-width: 200px;
   margin-right: 10px;
+  margin-bottom: 30px;
 }
 
 .toggle,
@@ -555,7 +734,23 @@ form {
   display: flex;
   flex-direction: row;
   gap: 50px;
-  justify-content: space-between;
+  justify-content: space-around;
+}
+
+.whitecontainer{
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 900px;
+}
+
+.socials img{
+      width: 70px;
+    height: 70px;
+}
+.socials h2{
+  margin-top: 30px;
 }
 
 @media (max-width: 480px) {
@@ -605,7 +800,7 @@ form {
   }
 }
 
-@media screen and (max-width: 800px) {
+@media screen and (max-width: 1000px) {
   header > * {
     gap: 20px;
   }
@@ -630,9 +825,17 @@ form {
     align-items: center;
     justify-content: center;
     gap: 40px;
+    height: calc(100dvh - 80px);
+    overflow-y: auto;
+    padding-bottom: 24px;
   }
 
   .toggle {
+    display: block;
+    flex: 0 0 40px;
+  }
+
+  nav.is-open {
     display: block;
   }
 
@@ -647,6 +850,28 @@ form {
   .row {
     flex-direction: column;
   }
+
+  nav .languageButton {
+    display: flex;
+    margin: 16px auto;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  header {
+    padding-inline: 16px;
+  }
+
+  .logo-name,
+  .logo-name a {
+    min-width: 0;
+    gap: 12px;
+  }
+
+  header .logo-name h1 {
+    font-size: clamp(22px, 6.6vw, 32px) !important;
+    white-space: nowrap;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -656,6 +881,14 @@ form {
 
   .overview .container div {
     transition: none;
+  }
+
+  .actions :is(.liveLink, .details),
+  .actions :is(.liveLink, .details):is(:hover, :focus),
+  body.project-page :is(.button, .resourceLink),
+  body.project-page :is(.button, .resourceLink):is(:hover, :focus) {
+    transition: none;
+    transform: none;
   }
 
   .js-card-reveal .section[id] .card,

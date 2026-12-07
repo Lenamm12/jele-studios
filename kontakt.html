@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Jele Studios</title>
+    <title data-i18n="page.contact">Kontakt | Jele Studios</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,9 @@
     />
 
     <link href="styles.css" rel="stylesheet" />
-    <link rel="icon" href="icons/symbol512_transparent.ico" />
+    <link rel="icon" href="assets/logos/symbol512_transparent.ico" />
+    <script src="site-texts.js"></script>
+    <script src="i18n.js"></script>
     <script src="index.js"></script>
   </head>
   <body>
@@ -22,50 +24,88 @@
         <a href="index.html">
           <img
             class="logo"
-            src="icons/symbol512_transparent.png"
-            alt="Jele Studios Logo"
+            src="assets/logos/symbol512_transparent.png"
+            alt="Jele Studios Logo" data-i18n-alt="brand.logo"
           />
           <h1 style="font-size: 40px">Jele Studios</h1>
         </a>
       </div>
       <nav id="nav">
         <div class="blog">
-          <a href="blog.html"><h2>Blog</h2></a>
+          <a href="blog.html"><h2 data-i18n="nav.blog">Blog</h2></a>
         </div>
         <div class="contact">
-          <a href="kontakt.html"><h2>Kontakt</h2></a>
+          <a href="kontakt.html"><h2 data-i18n="nav.contact">Kontakt</h2></a>
         </div>
         <div class="about">
-          <a href="uebermich.html"><h2>Über mich</h2></a>
+          <a href="uebermich.html"><h2 data-i18n="nav.about">Über mich</h2></a>
         </div>
         <div class="mobile-only">
           <hr style="border: 1px solid black; margin-inline: 20vw" />
 
           <div class="muted">
-            <a href="Impressum.html"><h2>Impressum</h2></a>
+            <a href="Impressum.html"><h2 data-i18n="nav.imprint">Impressum</h2></a>
           </div>
           <div class="muted">
-            <a href="Datenschutz.html"><h2>Datenschutz</h2></a>
+            <a href="Datenschutz.html"><h2 data-i18n="nav.privacy">Datenschutz</h2></a>
           </div>
           <div class="muted" style="justify-self: center">
             © Jele Studios 2026
           </div>
         </div>
       </nav>
-      <button class="toggle">
+      <button class="toggle" type="button" data-i18n-aria-label="nav.toggle" aria-label="Navigation umschalten">
         <img
-          src="icons/icons8-menu-96.png"
-          onClick="document.getElementById('nav').style.display == 'block' ? document.getElementById('nav').style.display = 'none' : document.getElementById('nav').style.display = 'block'"
+          src="icons/icons8-menu-96.png" alt=""
         />
       </button>
     </header>
 
     <main id="main">
-      <h1>Kontakt</h1>
+      <h1 data-i18n="nav.contact">Kontakt</h1>
 
       <div class="flex">
-        <div>
-          <h2>Socials</h2>
+
+
+        <div class="whitecontainer">
+          <h2 data-i18n="contact.form">Kontaktformular</h2>
+          <form action="https://api.web3forms.com/submit" method="POST">
+            <input
+              type="hidden"
+              name="access_key"
+              value="74366d95-9249-4f26-949c-7f9b6481e5b5"
+            />
+            <input
+              name="name"
+              type="text"
+              class="feedback-input"
+              placeholder="Name" data-i18n-placeholder="contact.name"
+              autocomplete="name"
+              required
+            />
+            <input
+              name="email"
+              type="text"
+              class="feedback-input"
+              placeholder="Email" data-i18n-placeholder="contact.email"
+              autocomplete="email"
+              required
+            />
+            <textarea
+              name="message"
+              class="feedback-input"
+              placeholder="Nachricht" data-i18n-placeholder="contact.message"
+              required
+            ></textarea>
+
+            <button type="submit" value="ABSENDEN" class="submit" data-i18n="contact.submit">
+              ABSENDEN
+            </button>
+          </form>
+        </div>
+
+                <div class="whitecontainer socials">
+          <h2 data-i18n="contact.socials">Socials</h2>
 
           <a href="https://discord.gg/z5Mra76WkE"
             ><img
@@ -96,7 +136,7 @@
               alt="youtube-logo"
           /></a>
 
-            
+
           </a>
           <a href="mailto:info@jelestudios.de"
             ><img
@@ -106,7 +146,7 @@
               alt="circled-envelope"
           /></a>
 
-          <h2>Stores</h2>
+          <h2 data-i18n="contact.stores">Stores</h2>
            <a href="https://play.google.com/store/apps/dev?id=6078205865322845431">
             <img
               width="96"
@@ -130,45 +170,19 @@
               alt="itch-io"
             />
           </a>
-       
-         
-        </div>
 
-        <div>
-          <h2>Kontaktformular</h2>
-          <form action="https://api.web3forms.com/submit" method="POST">
-            <input
-              type="hidden"
-              name="access_key"
-              value="74366d95-9249-4f26-949c-7f9b6481e5b5"
-            />
-            <input
-              name="name"
-              type="text"
-              class="feedback-input"
-              placeholder="Name"
-              autocomplete="name"
-              required
-            />
-            <input
-              name="email"
-              type="text"
-              class="feedback-input"
-              placeholder="Email"
-              autocomplete="email"
-              required
-            />
-            <textarea
-              name="message"
-              class="feedback-input"
-              placeholder="Nachricht"
-              required
-            ></textarea>
-
-            <button type="submit" value="ABSENDEN" class="submit">
-              ABSENDEN
-            </button>
-          </form>
+          <h2 data-i18n="contact.tipping">Tipping</h2>
+          <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#e00b0b', 'U7H1239N7I');kofiwidget2.draw();</script> 
+<hr/>
+          <script 
+  src="https://www.paypal.com/sdk/js?client-id=BAABLwMAJro4YspUaqS6dgCbHXKdDFTQft-njHgH5j2anQZ8F7CGm7l0khNRQIxVONWHEheEaAb-wzsJyc&components=hosted-buttons&disable-funding=venmo&currency=EUR">
+</script>
+<div id="paypal-container-JD4JZRXP3AFWJ"></div>
+<script>
+  paypal.HostedButtons({
+    hostedButtonId: "JD4JZRXP3AFWJ",
+  }).render("#paypal-container-JD4JZRXP3AFWJ")
+</script>
         </div>
       </div>
     </main>
@@ -176,27 +190,24 @@
     <footer>
       <div class="">
         <a target="_blank" href="https://icons8.com/icon/n6USRcw50J0j/website"
-          >Website</a
-        >,
+           data-i18n="credits.website">Website</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/AVfKlz7qPPxg/mobile-taxi-service"
-          >mobile app</a
-        >,
+           data-i18n="credits.app">mobile app</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/gp2EGUQ15At9/game-controller"
-          >Game</a
-        >
-        icons by
+           data-i18n="credits.game">Game</a>
+        <span data-i18n="credits.by">Icons von</span>
         <a target="_blank" href="https://icons8.com">icons8</a>
       </div>
       <div class="row">
         <div class="muted">© Jele Studios 2026</div>
       </div>
       <div class="row">
-        <div class="muted"><a href="Impressum.html">Impressum</a></div>
-        <div class="muted"><a href="Datenschutz.html">Datenschutz</a></div>
+        <div class="muted"><a href="Impressum.html" data-i18n="nav.imprint">Impressum</a></div>
+        <div class="muted"><a href="Datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></div>
       </div>
     </footer>
   </body>

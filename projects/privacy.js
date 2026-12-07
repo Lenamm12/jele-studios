@@ -2,12 +2,13 @@
   const params = new URLSearchParams(window.location.search);
   const projectId = params.get("project");
   const project = projectId ? window.PROJECTS[projectId] : null;
-  const locale = resolveLocale(params);
-  document.documentElement.lang = locale;
+  const locale = window.SITE_I18N.locale;
   const text = window.PROJECT_TEXTS[locale];
   const root = document.getElementById("privacyMain");
 
-  const projectHref = `project.html?project=${encodeURIComponent(projectId || "")}`;
+  const projectHref = window.SITE_I18N.languageUrl(
+    `project.html?project=${encodeURIComponent(projectId || "")}`,
+  );
   const privacyHref = buildPrivacyUrl(projectId, locale);
   const topProject = document.getElementById("projectLinkTop");
   const topProjectMobile = document.getElementById("projectLinkTopMobile");
@@ -58,7 +59,7 @@
       </p>
 
       <p>
-        E-Mail: lena.maria.zeise@gmail.com
+        ${window.SITE_I18N.translate("contact.email")}: lena.maria.zeise@gmail.com
       </p>
       <h2>${text.privacyOverviewTitle}</h2>
       <p>${localizeValue(policy.privacyOverview, locale, text.privacyDefaultOverview)}</p>
@@ -71,21 +72,6 @@
     </section>
   `;
 })();
-
-function resolveLocale(params) {
-  const queryLocale = params.get("lang");
-  if (queryLocale === "de" || queryLocale === "en") {
-    return queryLocale;
-  }
-
-  const browserLocales = navigator.languages?.length
-    ? navigator.languages
-    : [navigator.language || ""];
-  const browserLocale = browserLocales.find((value) => value);
-  return browserLocale && browserLocale.toLowerCase().startsWith("de")
-    ? "de"
-    : "en";
-}
 
 function buildPrivacyUrl(projectId, locale) {
   const params = new URLSearchParams();

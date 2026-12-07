@@ -1,0 +1,5 @@
+node_modules/
+exports/
+.remotion/
+.tmp/
+wordmark-inspection.jpg

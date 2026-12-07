@@ -13,7 +13,11 @@
     />
 
     <link href="styles.css" rel="stylesheet" />
-    <link rel="icon" href="icons/symbol512_transparent.ico" />
+    <link rel="icon" href="assets/logos/symbol512_transparent.ico" />
+    <script src="site-texts.js"></script>
+    <script src="i18n.js"></script>
+    <script src="projects/project-data.js"></script>
+    <script src="homepage.js"></script>
     <script src="index.js"></script>
   </head>
   <body>
@@ -22,466 +26,114 @@
         <a href="index.html">
           <img
             class="logo"
-            src="icons/symbol512_transparent.png"
-            alt="Jele Studios Logo"
+            src="assets/logos/symbol512_transparent.png"
+            alt="Jele Studios Logo" data-i18n-alt="brand.logo"
           />
           <h1 style="font-size: 40px">Jele Studios</h1>
         </a>
       </div>
       <nav id="nav">
         <div class="blog">
-          <a href="blog.html"><h2>Blog</h2></a>
+          <a href="blog.html"><h2 data-i18n="nav.blog">Blog</h2></a>
         </div>
         <div class="contact">
-          <a href="kontakt.html"><h2>Kontakt</h2></a>
+          <a href="kontakt.html"><h2 data-i18n="nav.contact">Kontakt</h2></a>
         </div>
         <div class="about">
-          <a href="uebermich.html"><h2>Über mich</h2></a>
+          <a href="uebermich.html"><h2 data-i18n="nav.about">Über mich</h2></a>
         </div>
         <div class="mobile-only">
           <hr style="border: 1px solid black; margin-inline: 20vw" />
 
           <div class="muted">
-            <a href="Impressum.html"><h2>Impressum</h2></a>
+            <a href="Impressum.html"><h2 data-i18n="nav.imprint">Impressum</h2></a>
           </div>
           <div class="muted">
-            <a href="Datenschutz.html"><h2>Datenschutz</h2></a>
+            <a href="Datenschutz.html"><h2 data-i18n="nav.privacy">Datenschutz</h2></a>
           </div>
           <div class="muted" style="justify-self: center">
             © Jele Studios 2026
           </div>
         </div>
       </nav>
-      <button class="toggle">
+      <button class="toggle" type="button" data-i18n-aria-label="nav.toggle" aria-label="Navigation umschalten">
         <img
           class="icon"
-          src="icons/icons8-menu-96.png"
-          onClick="document.getElementById('nav').style.display == 'block' ? document.getElementById('nav').style.display = 'none' : document.getElementById('nav').style.display = 'block'"
+          src="icons/icons8-menu-96.png" alt=""
         />
       </button>
     </header>
 
     <main>
       <section class="overview section">
-        <h1 style="font-size: 100px">Jele Studios</h1>
+        <h1 class="headline">Jele Studios</h1>
+            <p class="subheadline" data-i18n="brand.subheadline">Ich entwickle cozy Indie-Spiele, praktische Apps und individuelle Websites</p>
+      
         <div class="container overview">
           <div class="games">
             <a href="#spiele"
               ><img src="icons/icons8-game-96.png" />
-              <h2>Spiele</h2></a
+              <h2 data-i18n="category.games">Spiele</h2></a
+            >
+          </div>
+            <div class="apps">
+            <a href="#apps"
+              ><img src="icons/icons8-mobile-app-96.png" />
+              <h2 data-i18n="category.apps">Apps</h2></a
             >
           </div>
           <div class="websites">
             <a href="#webseiten"
               ><img src="icons/icons8-website-96.png" />
-              <h2>Webseiten</h2></a
+              <h2 data-i18n="category.websites">Webseiten</h2></a
             >
           </div>
-          <div class="apps">
-            <a href="#apps"
-              ><img src="icons/icons8-mobile-app-96.png" />
-              <h2>Apps</h2></a
-            >
-          </div>
+        
         </div>
       </section>
       <!-- Spiele-->
       <section class="section" id="spiele">
-        <h2>Spiele</h2>
-        <div class="container">
-          <div class="card">
-            <!-- <div class="statusbanner">In Arbeit</div> -->
-            <div class="placeholder">Noch kein Bild verfügbar</div>
-            <div class="infos">
-              <h3>Spiele auf itch.io</h3>
-              <div class="tech">Engine: Web-basiert</div>
-              <p class="muted">
-                Mehrere kleine Spiele zum Testen und für Game Jams
-              </p>
-              <div class="actions">
-                <!--   <a class="details" href="projects/project.html?project=itchio"
-                  >Details</a
-                > -->
-                <a
-                  class="liveLink"
-                  href="https://jelestudios.itch.io/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur Website</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">Bald live</div>
-            <img
-              class="image"
-              src="images/white_christmas.png"
-              alt="White Christmas"
-            />
-            <div class="infos">
-              <h3>White Christmas</h3>
-              <div class="tech">Engine: Godot</div>
-              <p class="muted">
-                Cozy Multiplayer Sandbox/Open World Game in winterlicher
-                Atmosphäre
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=white-christmas"
-                  >Details</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="statusbanner">Prototype</div>
-            <img class="image" src="images/cafe.png" alt="Dodecaeder Café" />
-            <div class="infos">
-              <h3>Noch kein Titel</h3>
-              <div class="tech">Engine: Godot</div>
-              <p class="muted">
-                Fantasy-Farming auf einen kleinem Planeten mit einem süßem Cafe
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=dodecaeder-cafe"
-                  >Details</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">Prototype</div>
-            <img
-              class="image"
-              src="images/moving_tetris.png"
-              alt="Moving Tetris"
-            />
-            <div class="infos">
-              <h3>Noch kein Titel</h3>
-              <div class="tech">Engine: Godot</div>
-              <p class="muted">
-                Platziere Möbel sicher in einem 3D-Transporter
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=cube-dice-game"
-                  >Details</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <!--           <div class="card">
-            <div class="statusbanner">Prototype</div>
-           <img class="image" src="images/simple_maze.png" alt="Simple Maze" />
-            <div class="infos">
-              <h3>Noch kein Titel</h3>
-              <div class="tech">Engine: Godot</div>
-              <p class="muted">3D-Würfel-Spiel</p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=cube-dice-game"
-                  >Details</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">In Planung</div>
-            <div class="placeholder">Noch kein Bild verfügbar</div>
-            <div class="infos">
-              <h3>Noch kein Titel</h3>
-              <div class="tech">Engine: Godot</div>
-              <p class="muted">
-                Simulationsspiel mit historischem vertikalen Farming
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=fantasy-farm-sim"
-                  >Details</a
-                >
-              </div>
-            </div>
-          </div> -->
-        </div>
+        <h2 data-i18n="category.games">Spiele</h2>
+        <div class="container" data-project-category="game"></div>
+      </section>
+        <!-- Apps-->
+      <section class="section" id="apps">
+        <h2 data-i18n="category.apps">Apps</h2>
+        <div class="container" data-project-category="app"></div>
       </section>
       <!-- Webseiten -->
       <section class="section" id="webseiten">
-        <h2>Webseiten</h2>
-        <div class="container">
-          <div class="card">
-            <div class="placeholder">Noch kein Bild verfügbar</div>
-            <div class="infos">
-              <h3>energie-bewusstsein.de</h3>
-              <div class="tech">Tech: HTML, CSS, JS, three.js, Blender</div>
-              <p class="muted">
-                Interaktives 3D-Modell und Wissensartikel zu Energie, Mobilität
-                und mehr
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=energie-bewusstsein"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://energie-bewusstsein.de"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur Website</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="placeholder">Noch kein Bild verfügbar</div>
-            <div class="infos">
-              <h3>wanderclub-edelweiss.de</h3>
-              <div class="tech">Tech: Wordpress</div>
-              <p class="muted">
-                Neue UX+UI implementiert mit angepasstem Wordpress-Template
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=wanderclub-edelweiss"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://wanderclub-edelweiss.de"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur Website</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <img class="image" src="images/ineedbeach.png" />
-            <div class="infos">
-              <h3>I need beach</h3>
-              <div class="tech">Tech: HTML, CSS, JS, leaflet.js</div>
-              <p class="muted">
-                Web-App mit Leaflet zur Suche nach Stränden in der Umgebung
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=i-need-beach"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://lenamm12.github.io/iNeedBeach/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur Website</a
-                >
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <img class="image" src="images/countrysearch.png" />
-            <div class="infos">
-              <h3>Country Search / Länder Suche</h3>
-              <div class="tech">Tech: React, TypeScript</div>
-              <p class="muted">
-                Suche und Filtern von Ländern für Urlaub oder Umzug
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=country-search"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://lenamm12.github.io/country-search/"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur Website</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
+        <h2 data-i18n="category.websites">Webseiten</h2>
+        <div class="container" data-project-category="website"></div>
       </section>
-      <!-- Apps-->
-      <section class="section" id="apps">
-        <h2>Apps</h2>
-        <div class="container">
-          <div class="card">
-            <div class="statusbanner">Live</div>
-            <img
-              class="cardProjectIcon"
-              src="images/csv-to-healthconnect-icon.png"
-              alt="CSV to Health Connect icon"
-            />
-            <img class="image" src="images/csv-cover.png" />
-            <div class="infos">
-              <h3>CSV to Health Connect</h3>
-              <div class="tech">Framework: Flutter, Health Connect</div>
-              <p class="muted">
-                CSV-Import mit Spaltenzuordnung und Duplikatprüfung vor dem
-                Upload
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=csv-to-healthconnect"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://play.google.com/store/apps/details?id=de.jelestudios.csv_to_healthconnect"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur App</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">Live</div>
-            <img
-              class="cardProjectIcon"
-              src="images/mood-matrix-icon.png"
-              alt="Mood Matrix icon"
-            />
-            <img
-              class="image"
-              src="images/mood-matrix-cover.png"
-              alt="Mood Matrix"
-            />
-            <div class="infos">
-              <h3>Mood Matrix</h3>
-              <div class="tech">Framework: Flutter, Firebase</div>
-              <p class="muted">
-                Stimmungstracker mit Mood-Matrix, Verlauf und Diagrammen
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=mood-matrix"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://play.google.com/store/apps/details?id=de.jelestudios.moodmatrix"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur App</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">Live</div>
-            <img
-              class="cardProjectIcon"
-              src="images/carelog-icon.png"
-              alt="CareLog icon"
-            />
-            <img class="image" src="images/carelog-cover.png" alt="CareLog" />
-            <div class="infos">
-              <h3>CareLog</h3>
-              <div class="tech">Framework: Flutter, Firebase, SQLite</div>
-              <p class="muted">
-                Self-Care-App mit Produktverwaltung, Routinen und Kalender
-              </p>
-              <div class="actions">
-                <a class="details" href="projects/project.html?project=carelog"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://play.google.com/store/apps/details?id=de.jelestudios.carelog"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur App</a
-                >
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="statusbanner">In Arbeit</div>
-            <!--             <img
-              class="cardProjectIcon"
-              src="images/throwback-icon.png"
-              alt="Throwback icon"
-            /> -->
-            <div class="placeholder">Noch kein Bild verfügbar</div>
-            <div class="infos">
-              <h3>Throwback</h3>
-              <div class="tech">Framework: Flutter, Firebase</div>
-              <p class="muted">
-                Private Social-Media-App mit Gruppen, Seiten und Medien
-              </p>
-              <div class="actions">
-                <a
-                  class="details"
-                  href="projects/project.html?project=throwback"
-                  >Details</a
-                >
-                <a
-                  class="liveLink"
-                  href="https://play.google.com/store/apps/details?id=de.jelestudios.throwback"
-                  target="_blank"
-                  rel="noreferrer"
-                  >Zur App</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    
     </main>
 
     <footer>
       <div class="">
         <a target="_blank" href="https://icons8.com/icon/n6USRcw50J0j/website"
-          >Website</a
-        >,
+           data-i18n="credits.website">Website</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/AVfKlz7qPPxg/mobile-taxi-service"
-          >mobile app</a
-        >,
+           data-i18n="credits.app">mobile app</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/gp2EGUQ15At9/game-controller"
-          >Game</a
-        >,
+           data-i18n="credits.game">Game</a>,
         <a target="_blank" href="https://icons8.com/icon/lPZm1KMY52UO/menu"
-          >Menu</a
-        >,
+           data-i18n="credits.menu">Menu</a>,
         <a target="_blank" href="https://icons8.com/icon/3UxsQ76R3U6X/multiply"
-          >Multiply</a
-        >
-        icons by
+           data-i18n="credits.close">Multiply</a>
+        <span data-i18n="credits.by">Icons von</span>
         <a target="_blank" href="https://icons8.com">icons8</a>
       </div>
       <div class="row">
         <div class="muted">© Jele Studios 2026</div>
       </div>
       <div class="row">
-        <div class="muted"><a href="Impressum.html">Impressum</a></div>
-        <div class="muted"><a href="Datenschutz.html">Datenschutz</a></div>
+        <div class="muted"><a href="Impressum.html" data-i18n="nav.imprint">Impressum</a></div>
+        <div class="muted"><a href="Datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></div>
       </div>
     </footer>
   </body>

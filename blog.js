@@ -42,9 +42,11 @@ function createBlogBlock(block) {
   return paragraph;
 }
 
-function createBlogPost(post) {
+function createBlogPost(post, id) {
   const article = document.createElement("article");
   article.className = "blog-post";
+  article.id = id;
+  article.tabIndex = -1;
 
   const meta = document.createElement("time");
   meta.className = "blog-post-date";
@@ -71,6 +73,7 @@ function renderBlog() {
   const texts = window.BLOG_TEXTS[language] || window.BLOG_TEXTS.de;
   const titleTarget = document.querySelector("[data-blog-title]");
   const postsTarget = document.querySelector("[data-blog-posts]");
+  const indexTarget = document.querySelector("[data-blog-index]");
 
   if (!postsTarget) {
     return;
@@ -80,7 +83,32 @@ function renderBlog() {
     titleTarget.textContent = texts.pageTitle;
   }
 
-  postsTarget.replaceChildren(...texts.posts.map(createBlogPost).reverse());
+  const posts = texts.posts
+    .map((post, index) => ({
+      post,
+      id: post.id || `blog-post-${post.dateTime}-${index + 1}`,
+    }))
+    .reverse();
+  postsTarget.replaceChildren(
+    ...posts.map(({ post, id }) => createBlogPost(post, id)),
+  );
+
+  if (indexTarget) {
+    indexTarget.replaceChildren(
+      ...posts.map(({ post, id }) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${id}`;
+        link.textContent = post.title;
+        item.appendChild(link);
+        return item;
+      }),
+    );
+  }
+
+  if (window.location.hash) {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }
 }
 
 document.addEventListener("DOMContentLoaded", renderBlog);

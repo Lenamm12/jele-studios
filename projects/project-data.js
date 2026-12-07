@@ -116,14 +116,61 @@ window.PROJECT_TEXTS = {
 };
 
 window.PROJECTS = {
+  itchio: {
+    "type": "game",
+    "name": {
+      "de": "Mehr Spiele auf itch.io",
+      "en": "More Games on itch.io"
+    },
+    "status": {
+      "de": "Live",
+      "en": "Live"
+    },
+    "tech": {
+      "de": "Web-basiert",
+      "en": "Web-based"
+    },
+    "description": {
+      "de": "Mehrere kleine Spiele zum Testen und für Game Jams",
+      "en": "Several small games to try out and projects created for game jams"
+    },
+    "overview": {
+      "category": "game",
+      "order": 4,
+      "techLabel": "engine",
+      "showDetails": false,
+      "externalUrl": "https://jelestudios.itch.io/",
+      "externalLabel": "website"
+    },
+    "details": [],
+    "images": [],
+    "links": [
+      {
+        "url": "https://jelestudios.itch.io/",
+        "type": "itchio",
+        "label": {
+          "de": "Spiele auf itch.io",
+          "en": "Games on itch.io"
+        }
+      }
+    ]
+  },
   "energie-bewusstsein": {
+    overview: {
+      "category": "website",
+      "order": 0,
+      "techLabel": "tech",
+      "showDetails": true,
+      "externalUrl": "https://energie-bewusstsein.de",
+      "externalLabel": "website"
+    },
     type: "website",
     name: { de: "energie-bewusstsein.de", en: "energie-bewusstsein.de" },
     status: { de: "Live", en: "Live" },
-    tech: "HTML, CSS, JavaScript",
+    tech: "HTML, CSS, JS, three.js, Blender",
     description: {
-      de: "Informationsportal zum Thema Energie mit Fokus auf alltagsnahe Tipps.",
-      en: "Energy information portal focused on practical day-to-day tips.",
+      "de": "Interaktives 3D-Modell und Wissensartikel zu Energie, Mobilität und mehr",
+      "en": "Interactive 3D model and articles about energy, mobility and more"
     },
     details: [
       {
@@ -180,13 +227,21 @@ window.PROJECTS = {
     ],
   },
   "wanderclub-edelweiss": {
+    overview: {
+      "category": "website",
+      "order": 1,
+      "techLabel": "tech",
+      "showDetails": true,
+      "externalUrl": "https://wanderclub-edelweiss.de",
+      "externalLabel": "website"
+    },
     type: "website",
     name: { de: "wanderclub-edelweiss.de", en: "wanderclub-edelweiss.de" },
     status: { de: "Live", en: "Live" },
     tech: "WordPress",
     description: {
-      de: "Vereinsseite mit überarbeitetem Design und angepasster Struktur.",
-      en: "Club website with refreshed design and tailored structure.",
+      "de": "Neue UX+UI implementiert mit angepasstem Wordpress-Template",
+      "en": "New UX and UI implemented with a customised WordPress template"
     },
     details: [
       {
@@ -237,13 +292,22 @@ window.PROJECTS = {
     ],
   },
   "i-need-beach": {
+    overview: {
+      "category": "website",
+      "order": 2,
+      "techLabel": "tech",
+      "image": "../images/ineedbeach.png",
+      "showDetails": true,
+      "externalUrl": "https://lenamm12.github.io/iNeedBeach/",
+      "externalLabel": "website"
+    },
     type: "website",
     name: { de: "I need beach", en: "I need beach" },
     status: { de: "Live", en: "Live" },
-    tech: "HTML, CSS, JavaScript, Leaflet",
+    tech: "HTML, CSS, JS, leaflet.js",
     description: {
-      de: "Web-App zur Strandsuche mit Kartenansicht und Navigation.",
-      en: "Web app for beach discovery with map and navigation support.",
+      "de": "Web-App mit Leaflet zur Suche nach Stränden in der Umgebung",
+      "en": "Web app built with Leaflet for finding nearby beaches"
     },
     details: [
       {
@@ -292,13 +356,25 @@ window.PROJECTS = {
     ],
   },
   "country-search": {
+    overview: {
+      "category": "website",
+      "order": 3,
+      "techLabel": "tech",
+      "image": "../images/countrysearch.png",
+      "showDetails": true,
+      "externalUrl": "https://lenamm12.github.io/country-search/",
+      "externalLabel": "website"
+    },
     type: "website",
-    name: { de: "Country Search", en: "Country Search" },
+    name: {
+      "de": "Country Search / Länder Suche",
+      "en": "Country Search"
+    },
     status: { de: "Live", en: "Live" },
     tech: "React, TypeScript",
     description: {
-      de: "Ländersuche mit Filtern für Reise- und Umzugsentscheidungen.",
-      en: "Country search with filters for travel and relocation decisions.",
+      "de": "Suche und Filtern von Ländern für Urlaub oder Umzug",
+      "en": "Search and filter countries for holidays or relocation"
     },
     details: [
       {
@@ -349,13 +425,23 @@ window.PROJECTS = {
     ],
   },
   "mood-matrix": {
+    overview: {
+      "category": "app",
+      "order": 1,
+      "techLabel": "framework",
+      "image": "../images/mood-matrix-cover.png",
+      "showStatus": true,
+      "showDetails": true,
+      "externalUrl": "https://play.google.com/store/apps/details?id=de.jelestudios.moodmatrix",
+      "externalLabel": "app"
+    },
     type: "app",
     name: { de: "Mood Matrix", en: "Mood Matrix" },
     status: { de: "Live", en: "Live" },
     tech: "Flutter, Firebase",
     description: {
-      de: "Stimmungstracker mit Mood-Matrix, Verlauf, Diagrammen und Exportfunktionen.",
-      en: "Mood tracker with mood matrix, history, charts, and export features.",
+      "de": "Stimmungstracker mit Mood-Matrix, Verlauf und Diagrammen",
+      "en": "Mood tracker with a mood matrix, history and charts"
     },
     details: [
       {
@@ -410,13 +496,23 @@ window.PROJECTS = {
     },
   },
   carelog: {
+    overview: {
+      "category": "app",
+      "order": 2,
+      "techLabel": "framework",
+      "image": "../images/carelog-cover.png",
+      "showStatus": true,
+      "showDetails": true,
+      "externalUrl": "https://play.google.com/store/apps/details?id=de.jelestudios.carelog",
+      "externalLabel": "app"
+    },
     type: "app",
     name: { de: "CareLog", en: "CareLog" },
     status: { de: "Live", en: "Live" },
     tech: "Flutter, Firebase, SQLite",
     description: {
-      de: "Self-Care-App zur Verwaltung von Produkten, Routinen und Kalenderplanung.",
-      en: "Self-care app for managing products, routines, and calendar planning.",
+      "de": "Self-Care-App mit Produktverwaltung, Routinen und Kalender",
+      "en": "Self-care app with product management, routines and a calendar"
     },
     details: [
       {
@@ -471,6 +567,16 @@ window.PROJECTS = {
     },
   },
   "csv-to-healthconnect": {
+    overview: {
+      "category": "app",
+      "order": 0,
+      "techLabel": "framework",
+      "image": "../images/csv-cover.png",
+      "showStatus": true,
+      "showDetails": true,
+      "externalUrl": "https://play.google.com/store/apps/details?id=de.jelestudios.csv_to_healthconnect",
+      "externalLabel": "app"
+    },
     type: "app",
     name: {
       de: "CSV to Health Connect",
@@ -479,8 +585,8 @@ window.PROJECTS = {
     status: { de: "Live", en: "Live" },
     tech: "Flutter, Health Connect",
     description: {
-      de: "CSV-Import für Google Health Connect mit Spaltenzuordnung und Duplikatprüfung.",
-      en: "CSV importer for Google Health Connect with column mapping and duplicate checks.",
+      "de": "CSV-Import mit Spaltenzuordnung und Duplikatprüfung vor dem Upload",
+      "en": "CSV import with column mapping and duplicate checks before uploading"
     },
     details: [
       {
@@ -538,13 +644,25 @@ window.PROJECTS = {
     },
   },
   throwback: {
+    overview: {
+      "category": "app",
+      "order": 3,
+      "techLabel": "framework",
+      "showStatus": true,
+      "showDetails": true,
+      "externalUrl": "https://play.google.com/store/apps/details?id=de.jelestudios.throwback",
+      "externalLabel": "app"
+    },
     type: "app",
     name: { de: "Throwback", en: "Throwback" },
-    status: { de: "Live", en: "Live" },
+    status: {
+      "de": "In Arbeit",
+      "en": "In progress"
+    },
     tech: "Flutter, Firebase",
     description: {
-      de: "Private Social-Media-App mit Gruppen, Seiten, Medien und Sichtbarkeitssteuerung.",
-      en: "Private social media app with groups, pages, media, and visibility controls.",
+      "de": "Private Social-Media-App mit Gruppen, Seiten und Medien",
+      "en": "Private social media app with groups, pages and media"
     },
     details: [
       {
@@ -599,23 +717,37 @@ window.PROJECTS = {
     },
   },
   "cube-dice-game": {
+    overview: {
+      "category": "game",
+      "order": 3,
+      "techLabel": "engine",
+      "image": "../images/moving_tetris.png",
+      "showStatus": true,
+      "showDetails": true
+    },
     type: "game",
-    name: { de: "3D-Würfel-Spiel", en: "3D Dice Game" },
-    status: { de: "In Arbeit", en: "In progress" },
+    name: {
+      "de": "Unbenanntes Puzzle Spiel",
+      "en": "Untitled Moving Puzzle Game"
+    },
+    status: {
+      "de": "Prototyp",
+      "en": "Prototype"
+    },
     tech: "Godot",
     description: {
-      de: "3D-Spielkonzept mit Würfelmechanik.",
-      en: "3D game concept with dice mechanics.",
+      "de": "Platziere Möbel sicher in einem 3D-Transporter",
+      "en": "Safely pack furniture into a 3D moving van"
     },
     details: [
       {
         title: { de: "Was ist das Spiel", en: "What is the game" },
         paragraphs: {
           de: [
-            "Ein 3D-Spielkonzept mit Fokus auf Würfelmechanik und Bewegung im Raum.",
+            "Platziere Möbel sicher in einem 3D-Transporter.",
           ],
           en: [
-            "A 3D game concept focused on dice mechanics and movement through space.",
+            "Safely pack furniture into a 3D moving van.",
           ],
         },
       },
@@ -666,37 +798,163 @@ window.PROJECTS = {
     links: [],
   },
   "white-christmas": {
+    overview: {
+      "category": "game",
+      "order": 1,
+      "techLabel": "engine",
+      "image": "../images/white_christmas.png",
+      "showStatus": true,
+      "showDetails": true
+    },
     type: "game",
     name: { de: "White Christmas", en: "White Christmas" },
-    status: { de: "Bald live", en: "Coming soon" },
+    status: { de: "Live", en: "Live" },
     tech: "Godot",
     description: {
-      de: "Cozy Multiplayer Sandbox/Open World Game in winterlicher Atmosphäre",
-      en: "Cozy Multiplayer Sandbox/Open World Game in winterlike atmosphere",
+      "de": "Dein gemütlicher Weihnachtsurlaub im Schnee: Baue Schneemänner, erkunde den Weihnachtsmarkt und genieße kleine Winterabenteuer. Spiele allein oder mit Freunden.",
+      "en": "Your cosy Christmas holiday in the snow: build snowmen, explore the Christmas market and enjoy little winter adventures. Play on your own or with friends."
     },
-    details: [],
+    details: [
+      {
+        title: {
+          de: "Ein Wintertag wie in deiner Kindheit",
+          en: "A snow day like the ones you remember",
+        },
+        paragraphs: {
+          de: [
+            "Die Schule fällt aus, das Dorf liegt unter einer Schneedecke und der Tag gehört dir. White Christmas ist ein cozy Weihnachtsspiel, in dem du deinen eigenen Rhythmus findest: draußen durch den Schnee stapfen, kleine Dinge entdecken und zwischendurch die Katze am Kamin besuchen.",
+          ],
+          en: [
+            "School is cancelled, the village is covered in snow and the day is yours. White Christmas is a cozy Christmas game where you find your own rhythm: wander through the snow, discover little surprises and stop by the cat beside the fireplace.",
+          ],
+        },
+        images: [
+          {
+            src: "../images/white_christmas.png",
+            alt: {
+              de: "White Christmas: Titelbild mit Schneemann im verschneiten Wald",
+              en: "White Christmas key art with a snowman in a snowy forest",
+            },
+          },
+        ],
+      },
+      {
+        title: {
+          de: "Schnee, Schlittschuhe und heißer Kakao",
+          en: "Snow, ice skates and hot cocoa",
+        },
+        paragraphs: {
+          de: [
+            "Rolle immer größere Schneekugeln, baue deinen eigenen Schneemann oder starte eine Schneeballschlacht. Fahre Schlitten, gleite auf Schlittschuhen über den See oder probiere Eisangeln aus. Danach warten Kakao, Kekse und Musik auf dem Weihnachtsmarkt.",
+          ],
+          en: [
+            "Roll ever-growing snowballs, build your own snowman or start a snowball fight. Go sledding, skate across the lake or try ice fishing. Afterwards, head to the Christmas market for cocoa, cookies and music.",
+          ],
+        },
+      },
+      {
+        title: {
+          de: "Deine kleine Auszeit, allein oder zusammen",
+          en: "A little getaway, solo or together",
+        },
+        paragraphs: {
+          de: [
+            "Erkunde das Dorf allein oder teile deinen Wintertag online mit bis zu 16 Personen insgesamt. Gemeinsam Schneemänner bauen und im Schnee herumalbern macht aus einer kleinen Auszeit einen gemeinsamen Weihnachtsmoment.",
+            "Die Vollversion für Windows findest du auf Steam. Zum Kennenlernen gibt es eine separate Einzelspieler-Demo auf Steam und itch.io. Der Mehrspielermodus gehört zur Vollversion.",
+          ],
+          en: [
+            "Explore the village solo or share your snow day online with up to 16 players in total. Build snowmen together and play in the snow to turn a little getaway into a shared Christmas memory.",
+            "The full Windows game is available on Steam. A separate single-player demo is available on Steam and itch.io. Multiplayer is a full-game feature.",
+          ],
+        },
+      },
+    ],
+    press: {
+      title: { de: "Presse & Berichte", en: "Press & coverage" },
+      links: [
+        {
+          url: "https://www.spielemagazin.de/spiele/news/white-christmas-verschneiter-multiplayer-spielplatz-erscheint-bald/47070",
+          type: "external",
+          label: {
+            de: "Spielemagazin: Vorstellung von White Christmas",
+            en: "Spielemagazin: White Christmas preview (German)",
+          },
+        },
+        {
+          url: "https://colouredstaticpress.com/white-christmas-game-review-71-100/",
+          type: "external",
+          label: {
+            de: "Coloured Static Press: Testbericht (Englisch)",
+            en: "Coloured Static Press: Review",
+          },
+        },
+      ],
+    },
     images: [],
     links: [
       {
         url: "https://store.steampowered.com/app/5127300/White_Christmas/",
         type: "steam",
-        label: { de: "Steam", en: "Steam" },
+        label: { de: "Vollversion auf Steam", en: "Full game on Steam" },
+      },
+      {
+        url: "https://store.steampowered.com/app/5160320/White_Christmas_Demo/",
+        type: "steam",
+        label: { de: "Demo auf Steam ausprobieren", en: "Try the demo on Steam" },
       },
       {
         url: "https://jelestudios.itch.io/white-christmas",
         type: "itchio",
-        label: { de: "Itch.io", en: "Itch.io" },
+        label: { de: "Demo auf itch.io", en: "Demo on itch.io" },
+      },
+      {
+        url: "https://www.youtube.com/@Jele.Studios",
+        type: "external",
+        label: {
+          de: "Offizielle Videos von Jele Studios auf YouTube",
+          en: "Official Jele Studios videos on YouTube",
+        },
+      },
+      {
+        url: "https://www.instagram.com/jele.studios/",
+        type: "external",
+        label: {
+          de: "Einblicke von Jele Studios auf Instagram",
+          en: "Updates from Jele Studios on Instagram",
+        },
+      },
+      {
+        url: "https://www.tiktok.com/@jele.studios",
+        type: "external",
+        label: {
+          de: "Kurzvideos von Jele Studios auf TikTok",
+          en: "Short videos from Jele Studios on TikTok",
+        },
       },
     ],
   },
   "dodecaeder-cafe": {
+    overview: {
+      "category": "game",
+      "order": 2,
+      "techLabel": "engine",
+      "image": "../images/cafe.png",
+      "showStatus": true,
+      "showDetails": true
+    },
     type: "game",
-    name: { de: "Dodecaeder Café", en: "Dodecaeder Café" },
-    status: { de: "Prototype", en: "Prototype" },
+    name: {
+      "de": "Moonmilk Cafe : Made for the Gods",
+      "en": "Moonmilk Cafe : Made for the Gods"
+    },
+    status: {
+      "de": "Prototyp",
+      "en": "Prototype"
+    },
     tech: "Godot",
     description: {
-      de: "Simulation mit Café-Management und Dodekaeder-Thematik.",
-      en: "Simulation with café management and dodecahedron theme.",
+      "de": "Zubereitung von Getränken für bekannte Götter, die aus Zutaten bestehen, die auf dem Planeten gesammelt werden",
+      "en": "Prepare drinks for well-known gods using ingredients collected on the planet"
     },
     details: [],
     images: [],

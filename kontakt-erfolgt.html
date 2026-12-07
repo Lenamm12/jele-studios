@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Jele Studios</title>
+    <title data-i18n="page.success">Nachricht gesendet | Jele Studios</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,55 +13,56 @@
     />
 
     <link href="styles.css" rel="stylesheet" />
-    <link rel="icon" href="icons/symbol512_transparent.ico" />
+    <link rel="icon" href="assets/logos/symbol512_transparent.ico" />
+    <script src="site-texts.js"></script>
+    <script src="i18n.js"></script>
     <script src="index.js"></script>
   </head>
   <body>
     <header>
       <div class="logo-name">
         <a href="index.html">
-          <img class="logo" src="icons/symbol512_transparent.png" />
+          <img class="logo" src="assets/logos/symbol512_transparent.png" alt="Jele Studios Logo" data-i18n-alt="brand.logo" />
         </a>
         <h1 style="font-size: 40px">Jele Studios</h1>
       </div>
       <nav id="nav">
         <div class="blog">
-          <a href="blog.html"><h2>Blog</h2></a>
+          <a href="blog.html"><h2 data-i18n="nav.blog">Blog</h2></a>
         </div>
         <div class="contact">
-          <a href="kontakt.html"><h2>Kontakt</h2></a>
+          <a href="kontakt.html"><h2 data-i18n="nav.contact">Kontakt</h2></a>
         </div>
         <div class="about">
-          <a href="uebermich.html"><h2>Über mich</h2></a>
+          <a href="uebermich.html"><h2 data-i18n="nav.about">Über mich</h2></a>
         </div>
         <div class="mobile-only">
           <hr style="border: 1px solid black; margin-inline: 20vw" />
 
           <div class="muted">
-            <a href="Impressum.html"><h2>Impressum</h2></a>
+            <a href="Impressum.html"><h2 data-i18n="nav.imprint">Impressum</h2></a>
           </div>
           <div class="muted">
-            <a href="Datenschutz.html"><h2>Datenschutz</h2></a>
+            <a href="Datenschutz.html"><h2 data-i18n="nav.privacy">Datenschutz</h2></a>
           </div>
           <div class="muted" style="justify-self: center">
             © Jele Studios 2026
           </div>
         </div>
       </nav>
-      <button class="toggle">
+      <button class="toggle" type="button" data-i18n-aria-label="nav.toggle" aria-label="Navigation umschalten">
         <img
-          src="icons/icons8-menu-96.png"
-          onClick="document.getElementById('nav').style.display == 'block' ? document.getElementById('nav').style.display = 'none' : document.getElementById('nav').style.display = 'block'"
+          src="icons/icons8-menu-96.png" alt=""
         />
       </button>
     </header>
 
     <main id="main">
-      <h1>Kontakt</h1>
+      <h1 data-i18n="nav.contact">Kontakt</h1>
 
       <div class="flex">
         <div>
-          <h2>Socials</h2>
+          <h2 data-i18n="contact.socials">Socials</h2>
 
           <a href="https://discord.gg/z5Mra76WkE"
             ><img
@@ -80,10 +81,10 @@
         </div>
 
         <div>
-          <h2>Kontaktformular</h2>
+          <h2 data-i18n="contact.form">Kontaktformular</h2>
 
-          <h3>Vielen Dank für die Kontaktaufnahme</h3>
-          <h4>Ich werde mich so schnell wie möglich bei Ihnen melden.</h4>
+          <h3 data-i18n="contact.thanks">Vielen Dank für die Kontaktaufnahme</h3>
+          <h4 data-i18n="contact.reply">Ich werde mich so schnell wie möglich bei Ihnen melden.</h4>
         </div>
       </div>
     </main>
@@ -91,27 +92,24 @@
     <footer>
       <div class="">
         <a target="_blank" href="https://icons8.com/icon/n6USRcw50J0j/website"
-          >Website</a
-        >,
+           data-i18n="credits.website">Website</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/AVfKlz7qPPxg/mobile-taxi-service"
-          >mobile app</a
-        >,
+           data-i18n="credits.app">mobile app</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/gp2EGUQ15At9/game-controller"
-          >Game</a
-        >
-        icons by
+           data-i18n="credits.game">Game</a>
+        <span data-i18n="credits.by">Icons von</span>
         <a target="_blank" href="https://icons8.com">icons8</a>
       </div>
       <div class="row">
         <div class="muted">© Jele Studios 2026</div>
       </div>
       <div class="row">
-        <div class="muted"><a href="Impressum.html">Impressum</a></div>
-        <div class="muted"><a href="Datenschutz.html">Datenschutz</a></div>
+        <div class="muted"><a href="Impressum.html" data-i18n="nav.imprint">Impressum</a></div>
+        <div class="muted"><a href="Datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></div>
       </div>
     </footer>
   </body>

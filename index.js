@@ -17,6 +17,53 @@ function applyLegalAddress() {
   });
 }
 
+function highlightCurrentNavigation() {
+  const isContactConfirmation =
+    window.location.pathname.endsWith("/kontakt-erfolgt.html");
+  const currentPath = window.location.pathname
+    .replace(/\/$/, "/index.html")
+    .replace(/\/kontakt-erfolgt\.html$/, "/kontakt.html");
+
+  document.querySelectorAll("header a[href], footer a[href]").forEach((link) => {
+    const target = new URL(link.href);
+    if (
+      target.origin === window.location.origin &&
+      target.pathname === currentPath
+    ) {
+      link.setAttribute(
+        "aria-current",
+        isContactConfirmation ? "location" : "page",
+      );
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+}
+
+function setupNavigationToggle() {
+  const toggle = document.querySelector(".toggle");
+  const navigation = document.getElementById("nav");
+  if (!toggle || !navigation) return;
+
+  toggle.setAttribute("aria-controls", navigation.id);
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", String(isOpen));
+  });
+  navigation.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      navigation.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+    }
+  });
+  window.matchMedia("(max-width: 1000px)").addEventListener("change", () => {
+    navigation.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+  });
+}
+
 function revealSectionItems(section) {
   const items = section.querySelectorAll(".card, .overview .container > div");
 
@@ -63,5 +110,7 @@ function setupCardRevealAnimations() {
 
 document.addEventListener("DOMContentLoaded", () => {
   applyLegalAddress();
+  highlightCurrentNavigation();
+  setupNavigationToggle();
   setupCardRevealAnimations();
 });

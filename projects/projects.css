@@ -22,6 +22,32 @@ body.project-page footer {
   padding: 10px 16px;
 }
 
+body.project-page main.projectLayout {
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-content: start;
+  align-items: start;
+  gap: 24px;
+}
+
+body.project-page .projectPrimary,
+body.project-page .projectSidebar {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.project-page .projectSidebar h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+body.project-page .projectSidebar .accessTile,
+body.project-page .projectSidebar .resourceGrid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 body.project-page .project-nav-link {
   background-color: var(--bg);
 }
@@ -260,6 +286,10 @@ body.project-page .muted {
 }
 
 @media screen and (max-width: 800px) {
+  body.project-page main.projectLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   body.project-page main.projectContent {
     width: 100%;
     margin-left: 0;

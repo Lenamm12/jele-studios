@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Jele Studios</title>
+    <title data-i18n="page.privacy">Datenschutzerklärung | Jele Studios</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,7 +13,9 @@
     />
 
     <link href="styles.css" rel="stylesheet" />
-    <link rel="icon" href="icons/symbol512_transparent.ico" />
+    <link rel="icon" href="assets/logos/symbol512_transparent.ico" />
+    <script src="site-texts.js"></script>
+    <script src="i18n.js"></script>
     <script src="index.js"></script>
   </head>
   <body>
@@ -22,49 +24,48 @@
         <a href="index.html">
           <img
             class="logo"
-            src="icons/symbol512_transparent.png"
-            alt="Jele Studios Logo"
+            src="assets/logos/symbol512_transparent.png"
+            alt="Jele Studios Logo" data-i18n-alt="brand.logo"
           />
           <h1 style="font-size: 40px">Jele Studios</h1>
         </a>
       </div>
       <nav id="nav">
         <div class="blog">
-          <a href="blog.html"><h2>Blog</h2></a>
+          <a href="blog.html"><h2 data-i18n="nav.blog">Blog</h2></a>
         </div>
         <div class="contact">
-          <a href="kontakt.html"><h2>Kontakt</h2></a>
+          <a href="kontakt.html"><h2 data-i18n="nav.contact">Kontakt</h2></a>
         </div>
         <div class="about">
-          <a href="uebermich.html"><h2>Über mich</h2></a>
+          <a href="uebermich.html"><h2 data-i18n="nav.about">Über mich</h2></a>
         </div>
         <div class="mobile-only">
           <hr style="border: 1px solid black; margin-inline: 20vw" />
 
           <div class="muted">
-            <a href="Impressum.html"><h2>Impressum</h2></a>
+            <a href="Impressum.html"><h2 data-i18n="nav.imprint">Impressum</h2></a>
           </div>
           <div class="muted">
-            <a href="Datenschutz.html"><h2>Datenschutz</h2></a>
+            <a href="Datenschutz.html"><h2 data-i18n="nav.privacy">Datenschutz</h2></a>
           </div>
           <div class="muted" style="justify-self: center">
             © Jele Studios 2026
           </div>
         </div>
       </nav>
-      <button class="toggle">
+      <button class="toggle" type="button" data-i18n-aria-label="nav.toggle" aria-label="Navigation umschalten">
         <img
-          src="icons/icons8-menu-96.png"
-          onClick="document.getElementById('nav').style.display == 'block' ? document.getElementById('nav').style.display = 'none' : document.getElementById('nav').style.display = 'block'"
+          src="icons/icons8-menu-96.png" alt=""
         />
       </button>
     </header>
 
     <main id="main">
-      <h1>Datenschutz&shy;erkl&auml;rung</h1>
-      <h2>1. Datenschutz auf einen Blick</h2>
-      <h3>Allgemeine Hinweise</h3>
-      <p>
+      <h1 data-i18n="privacy.title">Datenschutz&shy;erkl&auml;rung</h1>
+      <h2 data-i18n="privacy.overview.title">1. Datenschutz auf einen Blick</h2>
+      <h3 data-i18n="privacy.overview.generalTitle">Allgemeine Hinweise</h3>
+      <p data-i18n="privacy.overview.general">
         Die folgenden Hinweise geben einen einfachen &Uuml;berblick
         dar&uuml;ber, was mit Ihren personenbezogenen Daten passiert, wenn Sie
         diese Website besuchen. Personenbezogene Daten sind alle Daten, mit
@@ -72,31 +73,31 @@
         Ausf&uuml;hrliche Informationen zum Thema Datenschutz entnehmen Sie
         unserer unter diesem Text aufgef&uuml;hrten Datenschutzerkl&auml;rung.
       </p>
-      <h3>Datenerfassung auf dieser Website</h3>
-      <h4>
+      <h3 data-i18n="privacy.collection.title">Datenerfassung auf dieser Website</h3>
+      <h4 data-i18n="privacy.collection.controllerTitle">
         Wer ist verantwortlich f&uuml;r die Datenerfassung auf dieser Website?
       </h4>
-      <p>
+      <p data-i18n="privacy.collection.controller">
         Die Datenverarbeitung auf dieser Website erfolgt durch den
         Websitebetreiber. Dessen Kontaktdaten k&ouml;nnen Sie dem Abschnitt
         &bdquo;Hinweis zur Verantwortlichen Stelle&ldquo; in dieser
         Datenschutzerkl&auml;rung entnehmen.
       </p>
-      <h4>Wie erfassen wir Ihre Daten?</h4>
-      <p>
+      <h4 data-i18n="privacy.collection.methodsTitle">Wie erfassen wir Ihre Daten?</h4>
+      <p data-i18n="privacy.collection.provided">
         Ihre Daten werden zum einen dadurch erhoben, dass Sie uns diese
         mitteilen. Hierbei kann es sich z.&nbsp;B. um Daten handeln, die Sie in
         ein Kontaktformular eingeben.
       </p>
-      <p>
+      <p data-i18n="privacy.collection.automatic">
         Andere Daten werden automatisch oder nach Ihrer Einwilligung beim Besuch
         der Website durch unsere IT-Systeme erfasst. Das sind vor allem
         technische Daten (z.&nbsp;B. Internetbrowser, Betriebssystem oder
         Uhrzeit des Seitenaufrufs). Die Erfassung dieser Daten erfolgt
         automatisch, sobald Sie diese Website betreten.
       </p>
-      <h4>Wof&uuml;r nutzen wir Ihre Daten?</h4>
-      <p>
+      <h4 data-i18n="privacy.collection.purposeTitle">Wof&uuml;r nutzen wir Ihre Daten?</h4>
+      <p data-i18n="privacy.collection.purpose">
         Ein Teil der Daten wird erhoben, um eine fehlerfreie Bereitstellung der
         Website zu gew&auml;hrleisten. Andere Daten k&ouml;nnen zur Analyse
         Ihres Nutzerverhaltens verwendet werden. Sofern &uuml;ber die Website
@@ -104,8 +105,8 @@
         &uuml;bermittelten Daten auch f&uuml;r Vertragsangebote, Bestellungen
         oder sonstige Auftragsanfragen verarbeitet.
       </p>
-      <h4>Welche Rechte haben Sie bez&uuml;glich Ihrer Daten?</h4>
-      <p>
+      <h4 data-i18n="privacy.collection.rightsTitle">Welche Rechte haben Sie bez&uuml;glich Ihrer Daten?</h4>
+      <p data-i18n="privacy.collection.rights">
         Sie haben jederzeit das Recht, unentgeltlich Auskunft &uuml;ber
         Herkunft, Empf&auml;nger und Zweck Ihrer gespeicherten personenbezogenen
         Daten zu erhalten. Sie haben au&szlig;erdem ein Recht, die Berichtigung
@@ -117,14 +118,14 @@
         steht Ihnen ein Beschwerderecht bei der zust&auml;ndigen
         Aufsichtsbeh&ouml;rde zu.
       </p>
-      <p>
+      <p data-i18n="privacy.collection.contact">
         Hierzu sowie zu weiteren Fragen zum Thema Datenschutz k&ouml;nnen Sie
         sich jederzeit an uns wenden.
       </p>
-      <h2>2. Hosting</h2>
-      <p>Wir hosten die Inhalte unserer Website bei folgendem Anbieter:</p>
-      <h3>Externes Hosting</h3>
-      <p>
+      <h2 data-i18n="privacy.hosting.title">2. Hosting</h2>
+      <p data-i18n="privacy.hosting.intro">Wir hosten die Inhalte unserer Website bei folgendem Anbieter:</p>
+      <h3 data-i18n="privacy.hosting.externalTitle">Externes Hosting</h3>
+      <p data-i18n="privacy.hosting.external">
         Diese Website wird extern gehostet. Die personenbezogenen Daten, die auf
         dieser Website erfasst werden, werden auf den Servern des Hosters / der
         Hoster gespeichert. Hierbei kann es sich v.&nbsp;a. um IP-Adressen,
@@ -132,7 +133,7 @@
         Kontaktdaten, Namen, Websitezugriffe und sonstige Daten, die &uuml;ber
         eine Website generiert werden, handeln.
       </p>
-      <p>
+      <p data-i18n="privacy.hosting.basis">
         Das externe Hosting erfolgt zum Zwecke der Vertragserf&uuml;llung
         gegen&uuml;ber unseren potenziellen und bestehenden Kunden (Art. 6 Abs.
         1 lit. b DSGVO) und im Interesse einer sicheren, schnellen und
@@ -145,28 +146,28 @@
         (z.&nbsp;B. Device-Fingerprinting) im Sinne des TDDDG umfasst. Die
         Einwilligung ist jederzeit widerrufbar.
       </p>
-      <p>
+      <p data-i18n="privacy.hosting.instructions">
         Unser(e) Hoster wird bzw. werden Ihre Daten nur insoweit verarbeiten,
         wie dies zur Erf&uuml;llung seiner Leistungspflichten erforderlich ist
         und unsere Weisungen in Bezug auf diese Daten befolgen.
       </p>
-      <p>Wir setzen folgende(n) Hoster ein:</p>
-      <p>
+      <p data-i18n="privacy.hosting.providerIntro">Wir setzen folgende(n) Hoster ein:</p>
+      <p data-i18n-html="privacy.hosting.provider">
         united-domains GmbH<br />
         Gautinger Stra&szlig;e 10 <br />
         82319 Starnberg <br />
         Deutschland <br />
         https://www.united-domains.de/
       </p>
-      <h2>3. Allgemeine Hinweise und Pflicht&shy;informationen</h2>
-      <h3>Datenschutz</h3>
-      <p>
+      <h2 data-i18n="privacy.general.title">3. Allgemeine Hinweise und Pflicht&shy;informationen</h2>
+      <h3 data-i18n="privacy.general.privacyTitle">Datenschutz</h3>
+      <p data-i18n="privacy.general.protection">
         Die Betreiber dieser Seiten nehmen den Schutz Ihrer pers&ouml;nlichen
         Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich
         und entsprechend den gesetzlichen Datenschutzvorschriften sowie dieser
         Datenschutzerkl&auml;rung.
       </p>
-      <p>
+      <p data-i18n="privacy.general.processing">
         Wenn Sie diese Website benutzen, werden verschiedene personenbezogene
         Daten erhoben. Personenbezogene Daten sind Daten, mit denen Sie
         pers&ouml;nlich identifiziert werden k&ouml;nnen. Die vorliegende
@@ -174,32 +175,32 @@
         wof&uuml;r wir sie nutzen. Sie erl&auml;utert auch, wie und zu welchem
         Zweck das geschieht.
       </p>
-      <p>
+      <p data-i18n="privacy.general.security">
         Wir weisen darauf hin, dass die Daten&uuml;bertragung im Internet
         (z.&nbsp;B. bei der Kommunikation per E-Mail) Sicherheitsl&uuml;cken
         aufweisen kann. Ein l&uuml;ckenloser Schutz der Daten vor dem Zugriff
         durch Dritte ist nicht m&ouml;glich.
       </p>
-      <h3>Hinweis zur verantwortlichen Stelle</h3>
-      <p>
+      <h3 data-i18n="privacy.controller.title">Hinweis zur verantwortlichen Stelle</h3>
+      <p data-i18n="privacy.controller.intro">
         Die verantwortliche Stelle f&uuml;r die Datenverarbeitung auf dieser
         Website ist:
       </p>
       <p data-legal-address></p>
 
-      <p>
+      <p data-i18n-html="privacy.controller.contact">
         Telefon: 015254244629<br />
         E-Mail: lena.maria.zeise@gmail.com
       </p>
-      <p>
+      <p data-i18n="privacy.controller.definition">
         Verantwortliche Stelle ist die nat&uuml;rliche oder juristische Person,
         die allein oder gemeinsam mit anderen &uuml;ber die Zwecke und Mittel
         der Verarbeitung von personenbezogenen Daten (z.&nbsp;B. Namen,
         E-Mail-Adressen o. &Auml;.) entscheidet.
       </p>
 
-      <h3>Speicherdauer</h3>
-      <p>
+      <h3 data-i18n="privacy.retention.title">Speicherdauer</h3>
+      <p data-i18n="privacy.retention.body">
         Soweit innerhalb dieser Datenschutzerkl&auml;rung keine speziellere
         Speicherdauer genannt wurde, verbleiben Ihre personenbezogenen Daten bei
         uns, bis der Zweck f&uuml;r die Datenverarbeitung entf&auml;llt. Wenn
@@ -211,11 +212,11 @@
         letztgenannten Fall erfolgt die L&ouml;schung nach Fortfall dieser
         Gr&uuml;nde.
       </p>
-      <h3>
+      <h3 data-i18n="privacy.basis.title">
         Allgemeine Hinweise zu den Rechtsgrundlagen der Datenverarbeitung auf
         dieser Website
       </h3>
-      <p>
+      <p data-i18n="privacy.basis.body">
         Sofern Sie in die Datenverarbeitung eingewilligt haben, verarbeiten wir
         Ihre personenbezogenen Daten auf Grundlage von Art. 6 Abs. 1 lit. a
         DSGVO bzw. Art. 9 Abs. 2 lit. a DSGVO, sofern besondere Datenkategorien
@@ -238,8 +239,8 @@
         Rechtsgrundlagen wird in den folgenden Abs&auml;tzen dieser
         Datenschutzerkl&auml;rung informiert.
       </p>
-      <h3>Empf&auml;nger von personenbezogenen Daten</h3>
-      <p>
+      <h3 data-i18n="privacy.recipients.title">Empf&auml;nger von personenbezogenen Daten</h3>
+      <p data-i18n="privacy.recipients.body">
         Im Rahmen unserer Gesch&auml;ftst&auml;tigkeit arbeiten wir mit
         verschiedenen externen Stellen zusammen. Dabei ist teilweise auch eine
         &Uuml;bermittlung von personenbezogenen Daten an diese externen Stellen
@@ -255,19 +256,19 @@
         einer gemeinsamen Verarbeitung wird ein Vertrag &uuml;ber gemeinsame
         Verarbeitung geschlossen.
       </p>
-      <h3>Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>
-      <p>
+      <h3 data-i18n="privacy.withdrawal.title">Widerruf Ihrer Einwilligung zur Datenverarbeitung</h3>
+      <p data-i18n="privacy.withdrawal.body">
         Viele Datenverarbeitungsvorg&auml;nge sind nur mit Ihrer
         ausdr&uuml;cklichen Einwilligung m&ouml;glich. Sie k&ouml;nnen eine
         bereits erteilte Einwilligung jederzeit widerrufen. Die
         Rechtm&auml;&szlig;igkeit der bis zum Widerruf erfolgten
         Datenverarbeitung bleibt vom Widerruf unber&uuml;hrt.
       </p>
-      <h3>
+      <h3 data-i18n="privacy.objection.title">
         Widerspruchsrecht gegen die Datenerhebung in besonderen F&auml;llen
         sowie gegen Direktwerbung (Art. 21 DSGVO)
       </h3>
-      <p>
+      <p data-i18n="privacy.objection.special">
         WENN DIE DATENVERARBEITUNG AUF GRUNDLAGE VON ART. 6 ABS. 1 LIT. E ODER F
         DSGVO ERFOLGT, HABEN SIE JEDERZEIT DAS RECHT, AUS GR&Uuml;NDEN, DIE SICH
         AUS IHRER BESONDEREN SITUATION ERGEBEN, GEGEN DIE VERARBEITUNG IHRER
@@ -282,7 +283,7 @@
         GELTENDMACHUNG, AUS&Uuml;BUNG ODER VERTEIDIGUNG VON
         RECHTSANSPR&Uuml;CHEN (WIDERSPRUCH NACH ART. 21 ABS. 1 DSGVO).
       </p>
-      <p>
+      <p data-i18n="privacy.objection.marketing">
         WERDEN IHRE PERSONENBEZOGENEN DATEN VERARBEITET, UM DIREKTWERBUNG ZU
         BETREIBEN, SO HABEN SIE DAS RECHT, JEDERZEIT WIDERSPRUCH GEGEN DIE
         VERARBEITUNG SIE BETREFFENDER PERSONENBEZOGENER DATEN ZUM ZWECKE
@@ -292,10 +293,10 @@
         MEHR ZUM ZWECKE DER DIREKTWERBUNG VERWENDET (WIDERSPRUCH NACH ART. 21
         ABS. 2 DSGVO).
       </p>
-      <h3>
+      <h3 data-i18n="privacy.complaint.title">
         Beschwerde&shy;recht bei der zust&auml;ndigen Aufsichts&shy;beh&ouml;rde
       </h3>
-      <p>
+      <p data-i18n="privacy.complaint.body">
         Im Falle von Verst&ouml;&szlig;en gegen die DSGVO steht den Betroffenen
         ein Beschwerderecht bei einer Aufsichtsbeh&ouml;rde, insbesondere in dem
         Mitgliedstaat ihres gew&ouml;hnlichen Aufenthalts, ihres Arbeitsplatzes
@@ -303,8 +304,8 @@
         Beschwerderecht besteht unbeschadet anderweitiger verwaltungsrechtlicher
         oder gerichtlicher Rechtsbehelfe.
       </p>
-      <h3>Recht auf Daten&shy;&uuml;bertrag&shy;barkeit</h3>
-      <p>
+      <h3 data-i18n="privacy.portability.title">Recht auf Daten&shy;&uuml;bertrag&shy;barkeit</h3>
+      <p data-i18n="privacy.portability.body">
         Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung
         oder in Erf&uuml;llung eines Vertrags automatisiert verarbeiten, an sich
         oder an einen Dritten in einem g&auml;ngigen, maschinenlesbaren Format
@@ -312,8 +313,8 @@
         Daten an einen anderen Verantwortlichen verlangen, erfolgt dies nur,
         soweit es technisch machbar ist.
       </p>
-      <h3>Auskunft, Berichtigung und L&ouml;schung</h3>
-      <p>
+      <h3 data-i18n="privacy.access.title">Auskunft, Berichtigung und L&ouml;schung</h3>
+      <p data-i18n="privacy.access.body">
         Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit
         das Recht auf unentgeltliche Auskunft &uuml;ber Ihre gespeicherten
         personenbezogenen Daten, deren Herkunft und Empf&auml;nger und den Zweck
@@ -321,34 +322,34 @@
         L&ouml;schung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema
         personenbezogene Daten k&ouml;nnen Sie sich jederzeit an uns wenden.
       </p>
-      <h3>Recht auf Einschr&auml;nkung der Verarbeitung</h3>
-      <p>
+      <h3 data-i18n="privacy.restriction.title">Recht auf Einschr&auml;nkung der Verarbeitung</h3>
+      <p data-i18n="privacy.restriction.intro">
         Sie haben das Recht, die Einschr&auml;nkung der Verarbeitung Ihrer
         personenbezogenen Daten zu verlangen. Hierzu k&ouml;nnen Sie sich
         jederzeit an uns wenden. Das Recht auf Einschr&auml;nkung der
         Verarbeitung besteht in folgenden F&auml;llen:
       </p>
       <ul>
-        <li>
+        <li data-i18n="privacy.restriction.accuracy">
           Wenn Sie die Richtigkeit Ihrer bei uns gespeicherten personenbezogenen
           Daten bestreiten, ben&ouml;tigen wir in der Regel Zeit, um dies zu
           &uuml;berpr&uuml;fen. F&uuml;r die Dauer der Pr&uuml;fung haben Sie
           das Recht, die Einschr&auml;nkung der Verarbeitung Ihrer
           personenbezogenen Daten zu verlangen.
         </li>
-        <li>
+        <li data-i18n="privacy.restriction.unlawful">
           Wenn die Verarbeitung Ihrer personenbezogenen Daten
           unrechtm&auml;&szlig;ig geschah/geschieht, k&ouml;nnen Sie statt der
           L&ouml;schung die Einschr&auml;nkung der Datenverarbeitung verlangen.
         </li>
-        <li>
+        <li data-i18n="privacy.restriction.claims">
           Wenn wir Ihre personenbezogenen Daten nicht mehr ben&ouml;tigen, Sie
           sie jedoch zur Aus&uuml;bung, Verteidigung oder Geltendmachung von
           Rechtsanspr&uuml;chen ben&ouml;tigen, haben Sie das Recht, statt der
           L&ouml;schung die Einschr&auml;nkung der Verarbeitung Ihrer
           personenbezogenen Daten zu verlangen.
         </li>
-        <li>
+        <li data-i18n="privacy.restriction.objection">
           Wenn Sie einen Widerspruch nach Art. 21 Abs. 1 DSGVO eingelegt haben,
           muss eine Abw&auml;gung zwischen Ihren und unseren Interessen
           vorgenommen werden. Solange noch nicht feststeht, wessen Interessen
@@ -356,7 +357,7 @@
           Verarbeitung Ihrer personenbezogenen Daten zu verlangen.
         </li>
       </ul>
-      <p>
+      <p data-i18n="privacy.restriction.effect">
         Wenn Sie die Verarbeitung Ihrer personenbezogenen Daten
         eingeschr&auml;nkt haben, d&uuml;rfen diese Daten &ndash; von ihrer
         Speicherung abgesehen &ndash; nur mit Ihrer Einwilligung oder zur
@@ -371,27 +372,24 @@
     <footer>
       <div class="">
         <a target="_blank" href="https://icons8.com/icon/n6USRcw50J0j/website"
-          >Website</a
-        >,
+           data-i18n="credits.website">Website</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/AVfKlz7qPPxg/mobile-taxi-service"
-          >mobile app</a
-        >,
+           data-i18n="credits.app">mobile app</a>,
         <a
           target="_blank"
           href="https://icons8.com/icon/gp2EGUQ15At9/game-controller"
-          >Game</a
-        >
-        icons by
+           data-i18n="credits.game">Game</a>
+        <span data-i18n="credits.by">Icons von</span>
         <a target="_blank" href="https://icons8.com">icons8</a>
       </div>
       <div class="row">
         <div class="muted">© Jele Studios 2026</div>
       </div>
       <div class="row">
-        <div class="muted"><a href="Impressum.html">Impressum</a></div>
-        <div class="muted"><a href="Datenschutz.html">Datenschutz</a></div>
+        <div class="muted"><a href="Impressum.html" data-i18n="nav.imprint">Impressum</a></div>
+        <div class="muted"><a href="Datenschutz.html" data-i18n="nav.privacy">Datenschutz</a></div>
       </div>
     </footer>
   </body>

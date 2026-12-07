@@ -5,7 +5,9 @@
   const locale = document.documentElement.lang === "en" ? "en" : "de";
   const text = window.PROJECT_TEXTS[locale];
 
-  const privacyHref = `privacy.html?project=${encodeURIComponent(projectId || "")}`;
+  const privacyHref = window.SITE_I18N.languageUrl(
+    `privacy.html?project=${encodeURIComponent(projectId || "")}`,
+  );
   const topPrivacy = document.getElementById("privacyLinkTop");
   const topPrivacyMobile = document.getElementById("privacyLinkTopMobile");
   const bottomPrivacy = document.getElementById("privacyLinkBottom");
@@ -35,7 +37,7 @@
   const localizedStatus = project.status[locale] || project.status.de;
   const category = text.category[project.type] || project.type;
   const projectIcon = project.icon
-    ? `<img class="projectCornerIcon" src="${project.icon}" alt="${localizedName} icon" loading="lazy" />`
+    ? `<img class="projectCornerIcon" src="${project.icon}" alt="${window.SITE_I18N.translate("project.icon", { name: localizedName })}" loading="lazy" />`
     : "";
   document.title = `${localizedName} | Jele Studios`;
 
@@ -43,18 +45,24 @@
     ? project.links.filter((link) => link && link.url)
     : [];
 
+  root.classList.add("projectLayout");
   root.innerHTML = `
-    <section class="hero">
-      ${projectIcon}
-      <h1>${localizedName}</h1>
-      <p>${localizedDescription}</p>
-      <div class="metaGrid">
-        <div><strong>${text.categoryLabel}:</strong> ${category}</div>
-        <div><strong>${text.statusLabel}:</strong> ${localizedStatus}</div>
-        <div><strong>${text.techLabel}:</strong> ${project.tech}</div>
-      </div>
-    </section>
+    <div class="projectPrimary">
+      <section class="hero">
+        ${projectIcon}
+        <h1>${localizedName}</h1>
+        <p>${localizedDescription}</p>
+        <div class="metaGrid">
+          <div><strong>${text.categoryLabel}:</strong> ${category}</div>
+          <div><strong>${text.statusLabel}:</strong> ${localizedStatus}</div>
+          <div><strong>${text.techLabel}:</strong> ${localizeValue(project.tech, locale)}</div>
+        </div>
+      </section>
+    </div>
   `;
+  const primary = root.querySelector(".projectPrimary");
+  const sidebar = document.createElement("aside");
+  sidebar.className = "projectSidebar";
 
   if (Array.isArray(project.details) && project.details.length > 0) {
     const detailsSection = document.createElement("section");
@@ -65,7 +73,7 @@
         ${project.details.map((detail) => renderDetailSection(detail, locale)).join("")}
       </div>
     `;
-    root.appendChild(detailsSection);
+    primary.appendChild(detailsSection);
   }
 
   if (
@@ -80,7 +88,7 @@
         <iframe title="${localizedName}" src="${project.embedUrl}" loading="lazy"></iframe>
       </div>
     `;
-    root.appendChild(embedSection);
+    primary.appendChild(embedSection);
   }
 
   const accessSection = document.createElement("section");
@@ -102,7 +110,7 @@
       ? `
       <h3>${text.qrTitle}</h3>
       <a class="qrLink" target="_blank" rel="noreferrer" href="${qrTarget}">
-        <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(qrTarget)}" alt="QR code for ${localizedName}" />
+        <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&data=${encodeURIComponent(qrTarget)}" alt="${window.SITE_I18N.translate("project.qr", { name: localizedName })}" />
       </a>
     `
       : `<p class="muted">${text.qrMissing}</p>`;
@@ -120,7 +128,19 @@
     }
   }
 
-  root.appendChild(accessSection);
+  sidebar.appendChild(accessSection);
+
+  if (Array.isArray(project.press?.links) && project.press.links.length > 0) {
+    const pressSection = document.createElement("section");
+    pressSection.className = "panel";
+    pressSection.innerHTML = `
+      <h2>${localizeValue(project.press.title, locale)}</h2>
+      <div class="resourceGrid">
+        ${project.press.links.map((link) => renderResourceLink(link, text, locale)).join("")}
+      </div>
+    `;
+    primary.appendChild(pressSection);
+  }
 
   if (Array.isArray(project.images) && project.images.length > 0) {
     const mediaSection = document.createElement("section");
@@ -129,14 +149,14 @@
       <h2>${text.screenshotsTitle}</h2>
       <div class="gallery">
         ${project.images
-          .map(
-            (path) =>
-              `<img src="${path}" alt="${localizedName}" loading="lazy" />`,
-          )
-          .join("")}
+        .map(
+          (path) =>
+            `<img src="${path}" alt="${localizedName}" loading="lazy" />`,
+        )
+        .join("")}
       </div>
     `;
-    root.appendChild(mediaSection);
+    primary.appendChild(mediaSection);
   }
 
   const privacySection = document.createElement("section");
@@ -147,7 +167,8 @@
       <a class="button" href="${privacyHref}">${text.privacy}</a>
     </div>
   `;
-  root.appendChild(privacySection);
+  sidebar.appendChild(privacySection);
+  root.appendChild(sidebar);
 })();
 
 function renderDetailSection(detail, locale) {
@@ -161,20 +182,20 @@ function renderDetailSection(detail, locale) {
       ${title ? `<h3>${title}</h3>` : ""}
       ${paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}
       ${images
-        .map(
-          (image) =>
-            `<img class="detailImage" src="${image.src}" alt="${localizeValue(image.alt, locale, title)}" loading="lazy" />`,
-        )
-        .join("")}
+      .map(
+        (image) =>
+          `<img class="detailImage" src="${image.src}" alt="${localizeValue(image.alt, locale, title)}" loading="lazy" />`,
+      )
+      .join("")}
       ${embeds
-        .map(
-          (embed) => `
+      .map(
+        (embed) => `
             <div class="detailEmbed">
               <iframe title="${localizeValue(embed.title, locale, title)}" src="${embed.url}" loading="lazy" allowfullscreen></iframe>
             </div>
           `,
-        )
-        .join("")}
+      )
+      .join("")}
     </article>
   `;
 }
