@@ -21,8 +21,9 @@
     // Internal links retain the selected language without browser storage.
   }
 
-  function translate(key, values = {}) {
-    const text = window.SITE_TEXTS[locale]?.[key] ?? window.SITE_TEXTS.de[key];
+  function translate(key, values = {}, sourceText) {
+    const text =
+      window.SITE_TEXTS[locale]?.[key] ?? window.SITE_TEXTS.de[key] ?? sourceText;
     if (text === undefined) {
       console.warn(`Missing translation: ${locale}.${key}`);
       return key;
@@ -46,17 +47,27 @@
   }
 
   function translateDocument() {
+    const hasSourceText =
+      document.documentElement.hasAttribute("data-i18n-source");
     document.querySelectorAll("[data-i18n]").forEach((element) => {
-      element.textContent = translate(element.dataset.i18n);
+      const sourceText = hasSourceText ? element.textContent.trim() : undefined;
+      element.textContent = translate(element.dataset.i18n, {}, sourceText);
     });
     document.querySelectorAll("[data-i18n-html]").forEach((element) => {
       element.innerHTML = translate(element.dataset.i18nHtml);
     });
     for (const attribute of ["placeholder", "alt", "aria-label", "content"]) {
       document.querySelectorAll(`[data-i18n-${attribute}]`).forEach((element) => {
+        const sourceText = hasSourceText
+          ? element.getAttribute(attribute)
+          : undefined;
         element.setAttribute(
           attribute,
-          translate(element.getAttribute(`data-i18n-${attribute}`)),
+          translate(
+            element.getAttribute(`data-i18n-${attribute}`),
+            {},
+            sourceText,
+          ),
         );
       });
     }

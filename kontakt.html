@@ -17,6 +17,7 @@
     <script src="site-texts.js"></script>
     <script src="i18n.js"></script>
     <script src="index.js"></script>
+    <script src="kontakt.js" defer></script>
   </head>
   <body>
     <header>
@@ -67,7 +68,7 @@
       <div class="flex">
 
 
-        <div class="whitecontainer">
+        <div class="whitecontainer" id="kontaktformular">
           <h2 data-i18n="contact.form">Kontaktformular</h2>
           <form action="https://api.web3forms.com/submit" method="POST">
             <input
@@ -91,6 +92,18 @@
               autocomplete="email"
               required
             />
+            <div id="contact-subject-field" hidden>
+              <label for="contact-subject" data-i18n="contact.subject">Betreff</label>
+              <input
+                id="contact-subject"
+                name="subject"
+                type="text"
+                class="feedback-input"
+                required
+                disabled
+              />
+              <input type="hidden" name="service_topic" disabled />
+            </div>
             <textarea
               name="message"
               class="feedback-input"

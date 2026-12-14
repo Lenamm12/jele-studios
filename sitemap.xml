@@ -116,4 +116,31 @@
        <changefreq>daily</changefreq>
        <priority>0.5120</priority>
   </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-aufbereiten.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-sicherheitscheck.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-redesign.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/onepager.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-verein-kleinunternehmen.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-mittelstand.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/website-fuer-wichtige-informationen.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/app-entwicklung.html</loc>
+  </url>
+  <url>
+       <loc>https://jelestudios.de/leistungen/firmenspiele.html</loc>
+  </url>
 </urlset>
