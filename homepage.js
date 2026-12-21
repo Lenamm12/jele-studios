@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-project-category]").forEach((container) => {
     const projects = Object.entries(window.PROJECTS)
       .filter(([, project]) => project.overview?.category === container.dataset.projectCategory)
+      .filter(([, project]) => project.overview.order != null)
       .sort(([, first], [, second]) => first.overview.order - second.overview.order);
 
     projects.forEach(([id, project]) => {

@@ -136,7 +136,7 @@ window.PROJECTS = {
     },
     "overview": {
       "category": "game",
-      "order": 4,
+      "order": 10,
       "techLabel": "engine",
       "showDetails": false,
       "externalUrl": "https://jelestudios.itch.io/",
@@ -719,7 +719,7 @@ window.PROJECTS = {
   "cube-dice-game": {
     overview: {
       "category": "game",
-      "order": 3,
+      "order": 4,
       "techLabel": "engine",
       "image": "../images/moving_tetris.png",
       "showStatus": true,
@@ -936,7 +936,7 @@ window.PROJECTS = {
   "dodecaeder-cafe": {
     overview: {
       "category": "game",
-      "order": 2,
+      "order": null,
       "techLabel": "engine",
       "image": "../images/cafe.png",
       "showStatus": true,
@@ -961,6 +961,39 @@ window.PROJECTS = {
     links: [
       {
         url: "https://jelestudios.itch.io/dodecaeder-cafe",
+        type: "itchio",
+        label: { de: "Itch.io", en: "Itch.io" },
+      },
+    ],
+  },
+    "office-escape": {
+    overview: {
+      "category": "game",
+      "order": 3,
+      "techLabel": "engine",
+      "image": "../images/office-escape.png",
+      "showStatus": true,
+      "showDetails": true
+    },
+    type: "game",
+    name: {
+      "de": "Office Escape",
+      "en": "Office Escape"
+    },
+    status: {
+      "de": "Prototyp",
+      "en": "Prototype"
+    },
+    tech: "Godot",
+    description: {
+      "de": "Renn weg vor deinem Chef, der dich ins nächste unnötige Meeting schleifen will",
+      "en": "Run away from your boss which will drag you into the next useless meeting"
+    },
+    details: [],
+    images: [],
+    links: [
+      {
+        url: "https://jelestudios.itch.io/office-escape",
         type: "itchio",
         label: { de: "Itch.io", en: "Itch.io" },
       },
